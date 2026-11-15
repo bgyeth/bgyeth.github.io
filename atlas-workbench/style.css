@@ -354,6 +354,10 @@ select {
   margin-top: 10px;
   font-size: 12px;
 }
+.example-download {
+  margin-top: 12px;
+  font-weight: 600;
+}
 .example a {
   color: var(--ink);
 }
