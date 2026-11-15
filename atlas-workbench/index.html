@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Straighten a photo into a square texture and replace regions without moving the other slots in your atlas."
+    />
+    <link rel="icon" href="data:," />
+    <title>Atlas Workbench · Photo Texture Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong
+          ><span class="mark" aria-hidden="true">▦</span>Atlas Workbench</strong
+        >
+      </div>
+      <div class="header-actions">
+        <button id="openProject">Open project</button
+        ><button id="saveProject" class="accent">Save project</button>
+      </div>
+    </header>
+    <section class="intro">
+      <div>
+        <h1>New textures. Same coordinates.</h1>
+        <p>
+          Straighten a photo region, place it in a fixed slot, and keep your
+          atlas layout intact.
+        </p>
+      </div>
+      <div class="spec">
+        1024 × 1024 PNG · 16 fixed slots · 4px edge padding
+      </div>
+    </section>
+    <main class="workspace">
+      <section class="panel">
+        <div class="panelhead">
+          <h2>Select your texture</h2>
+          <span class="muted">Four corners → square tile</span>
+        </div>
+        <div class="tools">
+          <button id="importImage">Import PNG / JPEG</button
+          ><select id="sourceSelect" aria-label="Source image"></select
+          ><button id="resetCorners">Reset corners</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas
+            id="sourceCanvas"
+            class="source-canvas"
+            aria-label="Source image with four draggable corner handles. Use the coordinate controls below as a keyboard alternative."
+            width="400"
+            height="400"
+          ></canvas>
+        </div>
+        <div class="source-caption">
+          <span id="sourceCaption">Loading sample</span
+          ><span>Drag corners in 1 → 2 → 3 → 4 order</span>
+        </div>
+        <div class="selection">
+          <canvas
+            id="preview"
+            width="248"
+            height="248"
+            aria-label="Perspective-corrected tile preview"
+          ></canvas>
+          <div class="field">
+            <label for="regionName">Texture name</label
+            ><input
+              type="text"
+              id="regionName"
+              maxlength="100"
+              value="New texture"
+            /><span class="muted"
+              >Each region becomes a 248 × 248px square.</span
+            >
+          </div>
+        </div>
+        <div class="coordinate-editor">
+          <label for="cornerSelect">Corner</label
+          ><select id="cornerSelect">
+            <option value="0">1 · top left</option>
+            <option value="1">2 · top right</option>
+            <option value="2">3 · bottom right</option>
+            <option value="3">4 · bottom left</option></select
+          ><label for="cornerX">X</label
+          ><input type="number" id="cornerX" min="0" step="1" max="399" /><label
+            for="cornerY"
+            >Y</label
+          ><input
+            type="number"
+            id="cornerY"
+            min="0"
+            step="1"
+            max="399"
+          /><button id="setCorner">Set corner</button>
+        </div>
+        <div class="commit-row">
+          <button id="commit" class="primary">Fill selected slot</button
+          ><button id="nextEmpty">Select empty slot</button
+          ><button id="exportTile">Export tile PNG</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panelhead">
+          <h2>Build your fixed atlas</h2>
+          <span id="count" class="muted">0 / 16 used</span>
+        </div>
+        <div class="atlas-wrap">
+          <canvas
+            id="atlas"
+            width="1024"
+            height="1024"
+            aria-label="1024 by 1024 texture atlas"
+          ></canvas>
+          <div
+            id="slots"
+            class="slots"
+            aria-label="Choose one of sixteen atlas slots"
+          ></div>
+        </div>
+        <div class="atlas-caption">
+          <span>Click a slot to edit or replace it.</span
+          ><span>Positions never auto-pack.</span>
+        </div>
+        <div class="slot-details">
+          <strong id="slotTitle">Select a slot</strong
+          ><span id="slotDescription" class="muted"
+            >Each slot has a fixed position.</span
+          >
+        </div>
+        <div class="tools" style="padding-top: 0">
+          <button id="clearSlot" disabled="">Clear selected slot</button
+          ><button id="undo" disabled="">Undo</button
+          ><button id="redo" disabled="">Redo</button>
+        </div>
+        <div class="export-row">
+          <button id="exportAtlas" class="primary">Export atlas PNG</button
+          ><button id="exportManifest">Export UV manifest</button>
+        </div>
+      </section>
+    </main>
+    <div id="status" class="status" role="status" aria-live="polite">
+      Loading the sample…
+    </div>
+    <section class="example" aria-labelledby="example-title">
+      <div>
+        <h2 id="example-title">One Blender crate, two front panels</h2>
+        <p>
+          The front-panel texture changes from plain wood to stamped wood.
+          The crate uses the same UV layout in both renders.
+        </p>
+        <p class="photo-credit">
+          Photo textures adapted from the Auckland Museum
+          <a href="https://commons.wikimedia.org/wiki/File:Box,_ammunition_(AM_2014.56.12-6).jpg">interior</a>
+          and <a href="https://commons.wikimedia.org/wiki/File:Box,_ammunition_(AM_2014.56.12-2).jpg">exterior photographs</a>
+          under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        </p>
+      </div>
+      <img
+        src="crate-comparison.jpg"
+        alt="Blender renders of the same wooden crate with a plain front on the left and a stamped front on the right"
+        width="1200"
+        height="800"
+        loading="lazy"
+      />
+    </section>
+    <section class="bottom">
+      <div>
+        <strong>Work entirely on your device</strong>
+        <p>
+          Images stay in this browser. No uploads, accounts, or external image
+          services. PNG and JPEG only, up to 4096px per side.
+        </p>
+      </div>
+      <div>
+        <strong>Replace without rearranging</strong>
+        <p>
+          Every slot keeps the same 256px cell. Your 248px texture is surrounded
+          by 4px of repeated edge pixels to reduce bleeding.
+        </p>
+      </div>
+      <div>
+        <strong>Keep an editable copy</strong>
+        <p>
+          Save a project before closing. It embeds source images and placed
+          tiles. Apply corner edits with Fill / Replace before saving. The UV
+          manifest uses a top-left origin; no automatic disk saving.
+        </p>
+      </div>
+    </section>
+    <footer class="footer">
+      Atlas Workbench · One 4 × 4 atlas. The built-in sample is an illustration.
+    </footer>
+    <input type="file" id="imageFile" accept="image/png,image/jpeg" hidden="" />
+    <input
+      type="file"
+      id="projectFile"
+      accept=".json,application/json"
+      hidden=""
+    />
+    <script src="core.js"></script>
+    <script src="workbench.js"></script>
+  </body>
+</html>
