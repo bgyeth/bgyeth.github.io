@@ -494,7 +494,7 @@ window.makeLibrarySound = function makeLibrarySound(button, current) {
   function render(key) {
     const rate = audio.sampleRate, notes = phrases[key];
     const pin = key === 'resources', length = pin ? .49 : .38;
-    const buffer = audio.createBuffer(1, Math.ceil((notes.at(-1)[0] + length) * rate) + 1, rate);
+    const buffer = audio.createBuffer(1, Math.ceil((notes[notes.length - 1][0] + length) * rate) + 1, rate);
     const samples = buffer.getChannelData(0);
     if (pin) {
       // Three sheets slipping past a thumb, each quicker and lighter.
@@ -539,7 +539,7 @@ window.makeLibrarySound = function makeLibrarySound(button, current) {
       source.stop();
     } else {
       const now = audio.currentTime;
-      gain.gain.setValueAtTime(1, now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
       gain.gain.linearRampToValueAtTime(0, now + .01);
       source.stop(now + .011);
     }
@@ -554,6 +554,7 @@ window.makeLibrarySound = function makeLibrarySound(button, current) {
       if (request !== generation || document.hidden) return;
       const source = audio.createBufferSource(), gain = audio.createGain();
       source.buffer = render(key);
+      gain.gain.value = 4.5; // Keep room for two cues during the short crossfade.
       source.connect(gain);
       gain.connect(audio.destination);
       source.onended = () => {
@@ -564,8 +565,8 @@ window.makeLibrarySound = function makeLibrarySound(button, current) {
       playing = {source, gain};
     } catch {
       if (request !== generation) return;
+      // A temporary failure to resume audio should allow another tap.
       setEnabled(false);
-      button.hidden = true;
     }
   }
   button.addEventListener('click', () => {

@@ -536,7 +536,7 @@ window.makePierSound = function makePierSound(button) {
 
   function render(key) {
     const rate = audio.sampleRate, notes = phrases[key];
-    const buffer = audio.createBuffer(1, Math.ceil((notes.at(-1)[0] + .54) * rate), rate);
+    const buffer = audio.createBuffer(1, Math.ceil((notes[notes.length - 1][0] + .54) * rate), rate);
     const samples = buffer.getChannelData(0);
     if (key === 'invite') {
       // Three little folds of band-limited noise before the paper plane arrives.
@@ -577,7 +577,7 @@ window.makePierSound = function makePierSound(button) {
     playing = null;
     if (immediate) source.disconnect();
     const now = audio.currentTime;
-    gain.gain.setValueAtTime(1, now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
     gain.gain.linearRampToValueAtTime(0, now + .01);
     source.stop(now + .011);
   }
@@ -591,6 +591,7 @@ window.makePierSound = function makePierSound(button) {
       if (request !== generation || document.hidden) return;
       const source = audio.createBufferSource(), gain = audio.createGain();
       source.buffer = render(key);
+      gain.gain.value = 2.8; // Keep room for two cues during the short crossfade.
       source.connect(gain);
       gain.connect(audio.destination);
       source.onended = () => {
@@ -601,8 +602,8 @@ window.makePierSound = function makePierSound(button) {
       playing = {source, gain};
     } catch {
       if (request !== generation) return;
+      // A temporary failure to resume audio should allow another tap.
       setEnabled(false);
-      button.hidden = true;
     }
   }
   button.addEventListener('click', () => {

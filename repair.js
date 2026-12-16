@@ -414,7 +414,7 @@ window.makeRelaySound = function makeRelaySound(button, current) {
 
   function render(key) {
     const rate = audio.sampleRate, notes = phrases[key];
-    const [start, length] = notes.at(-1);
+    const [start, length] = notes[notes.length - 1];
     const buffer = audio.createBuffer(1, Math.ceil((start + length) * rate) + 1, rate);
     const samples = buffer.getChannelData(0);
     // Brief wash of filtered rain behind the message, fading out with the last tap.
@@ -463,7 +463,7 @@ window.makeRelaySound = function makeRelaySound(button, current) {
       source.stop();
     } else {
       const now = audio.currentTime;
-      gain.gain.setValueAtTime(1, now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
       gain.gain.linearRampToValueAtTime(0, now + .01);
       source.stop(now + .011);
     }
@@ -478,6 +478,7 @@ window.makeRelaySound = function makeRelaySound(button, current) {
       if (request !== generation || document.hidden) return;
       const source = audio.createBufferSource(), gain = audio.createGain();
       source.buffer = render(key);
+      gain.gain.value = 4; // Keep room for two cues during the short crossfade.
       source.connect(gain);
       gain.connect(audio.destination);
       source.onended = () => {
@@ -488,8 +489,8 @@ window.makeRelaySound = function makeRelaySound(button, current) {
       playing = {source, gain};
     } catch {
       if (request !== generation) return;
+      // A temporary failure to resume audio should allow another tap.
       setEnabled(false);
-      button.hidden = true;
     }
   }
   button.addEventListener('click', () => {
