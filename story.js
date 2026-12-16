@@ -54,6 +54,18 @@
   }
 })();
 
+// Normalize old bookmarks without a second load or an extra Back button stop.
+// Offline previews and the custom 404 deliberately have no canonical link.
+;(() => {
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical || !/^https?:$/.test(location.protocol)) return;
+  const path = new URL(canonical.href).pathname;
+  if (location.pathname !== (path === '/' ? '/index.html' : path + '.html')) return;
+  try {
+    history.replaceState(history.state, '', path + location.search + location.hash);
+  } catch { /* The original URL remains usable if history updates are blocked. */ }
+})();
+
 ;(() => {
   const button = document.querySelector('.menu-toggle');
   const nav = document.getElementById('page-links');

@@ -3,11 +3,21 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 function followPreviousLink() {
   const id = location.hash.slice(1);
   const destinations = new Map([
-    ['workflow', 'crm-repair.html'], ['workflow-record', 'crm-repair.html#record'],
-    ['management', 'fast-launch-digital.html'], ['management-record', 'fast-launch-digital.html#owner-update'],
-    ['telegram-check', 'printers-lounge.html#telegram-check']
+    ['workflow', ['fix']], ['workflow-record', ['fix', 'record']],
+    ['management', ['manage']], ['management-record', ['manage', 'owner-update']],
+    ['telegram-check', ['build', 'telegram-check']]
   ]);
-  if (destinations.has(id)) location.replace(destinations.get(id));
+  // Follow the same href as the visible project link, including in the offline ZIP.
+  if (destinations.has(id)) {
+    const [project, section] = destinations.get(id);
+    const link = document.querySelector(`a[data-case="${project}"]`);
+    if (link) {
+      const target = new URL(link.href);
+      target.search = location.search;
+      target.hash = section || '';
+      location.replace(target.href);
+    }
+  }
   if (id === 'setup' || id === 'setup-record' || id === 'approach') {
     const check = document.getElementById(id === 'approach' ? 'approach' : 'setup-record');
     check.open = true;
