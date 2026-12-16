@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="light dark">
+<script>(() => {
+  let mode;
+  try { mode = localStorage.getItem('bhagya.portfolio.light'); } catch {}
+  if (mode !== 'day' && mode !== 'night') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+  document.documentElement.dataset.theme = mode;
+})();</script>
+<meta name="robots" content="index,follow">
+<title>Stripe checkout and paid Telegram access | Printers Lounge | Bhagya Rathnasekara</title>
+<meta name="description" content="Bhagya Rathnasekara founded Printers Lounge, built the site in Lovable, set up Stripe checkout and manages access to the private Telegram group.">
+<meta property="og:title" content="Stripe checkout and paid Telegram access | Printers Lounge | Bhagya Rathnasekara">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Bhagya Rathnasekara founded Printers Lounge, built the site in Lovable, set up Stripe checkout and manages access to the private Telegram group.">
+<meta property="og:image" content="https://bgyeth.github.io/share-printers-lounge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From Stripe checkout to a private Telegram group. A payment terminal and the Printers Lounge clubhouse on a pier.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="sunset-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="sunset-32.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What happens after a member pays?", "description": "Bhagya Rathnasekara founded Printers Lounge, built the site in Lovable, set up Stripe checkout and manages access to the private Telegram group.", "author": {"@type": "Person", "name": "Bhagya Rathnasekara", "image": "https://bgyeth.github.io/bhagya.jpeg", "sameAs": ["https://www.linkedin.com/in/bhagya-rathnasekara"], "knowsAbout": ["n8n", "Make", "CRM workflow repair", "Paid community management", "Discord", "Telegram", "Stripe checkout", "Apify"], "url": "https://bgyeth.github.io/#about"}, "image": "https://bgyeth.github.io/share-printers-lounge.jpg", "inLanguage": "en", "mainEntityOfPage": "https://bgyeth.github.io/printers-lounge.html", "about": [{"@type": "Organization", "name": "Printers Lounge"}, {"@type": "Thing", "name": "Paid Telegram access after Stripe checkout"}], "url": "https://bgyeth.github.io/printers-lounge.html"}</script>
+<script defer src="story.js?v=9da1be60"></script>
+<script defer src="journey.js?v=06cd9292"></script>
+<link rel="stylesheet" href="portfolio.css?v=cbabb36f">
+<link rel="stylesheet" href="journey.css?v=d5bdab4f">
+<link rel="canonical" href="https://bgyeth.github.io/printers-lounge.html">
+<meta property="og:url" content="https://bgyeth.github.io/printers-lounge.html">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:title" content="Stripe checkout and paid Telegram access | Printers Lounge | Bhagya Rathnasekara">
+<meta name="twitter:description" content="Bhagya Rathnasekara founded Printers Lounge, built the site in Lovable, set up Stripe checkout and manages access to the private Telegram group.">
+<meta name="twitter:image" content="https://bgyeth.github.io/share-printers-lounge.jpg">
+<meta name="twitter:image:alt" content="From Stripe checkout to a private Telegram group. A payment terminal and the Printers Lounge clubhouse on a pier.">
+</head>
+<body id="top" data-project="printers-lounge">
+
+<header>
+ <a class="skip" href="#main">Skip to main content</a>
+ <a class="name" href="index.html" aria-label="Bhagya Rathnasekara, home"><svg class="sig" viewBox="0 0 76 52" aria-hidden="true"><path pathLength="1" d="M5 43C17 19 21 2 26 4S12 46 10 44 22 11 43 5 44 16 22 26C43 16 43 29 25 39S3 39 19 36Q30 34 48 18C53 15 40 38 40 40Q52 10 67 8C76 8 61 21 50 26Q55 38 72 40M5 49Q31 42 62 46"/></svg>Bhagya Rathnasekara</a>
+ <button class="menu-toggle" hidden aria-controls="page-links" aria-expanded="false" type="button">Menu<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+ <nav id="page-links" class="topnav" aria-label="Page"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#questions">FAQ</a><a href="index.html#contact">Hiring</a><a class="menu-resume" href="Bhagya-Rathnasekara.pdf">Résumé (PDF) <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a></nav>
+ <a class="cv-direct" href="Bhagya-Rathnasekara.pdf" aria-label="View résumé (PDF)">Résumé <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+ <button class="theme-switch" type="button" hidden aria-label="Switch to daylight">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges">
+   <g class="morning">
+    <path fill="#ffda87" d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 4h3v3H4zM17 4h3v3h-3zM4 17h3v3H4zM17 17h3v3h-3zM9 7h6v2h2v6h-2v2H9v-2H7V9h2z"/>
+    <path fill="#fff7cb" d="M9 9h6v6H9z"/>
+   </g>
+   <g class="evening">
+    <path fill="#23345a" d="M9 2h5v2h-3v3H9v6h2v2h2v2h6v-2h3v2h-2v3h-4v2H8v-2H5v-3H3V8h2V5h4z"/>
+    <path fill="#5873a0" d="M17 4h2v2h2v2h-2v2h-2V8h-2V6h2zM13 11h2v2h-2z"/>
+   </g>
+  </svg>
+ </button>
+</header>
+<main id="main" tabindex="-1" class="story">
+<div class="waterfront"> <section class="feature">
+  <div><div class="meta">Printers Lounge <span>Founder &amp; Community Operations Lead</span></div>
+  <h1>What happens after a member pays?</h1>
+  <p>I built the site and set up Stripe checkout. Here you’re the moderator. Check whether Maya, a fictional member, can join our Telegram group.</p></div>
+  <div class="pier-controls">
+  <div class="journey-paths" role="group" aria-label="Choose a scenario" hidden>
+   <button type="button" aria-pressed="true">Same email</button>
+   <button type="button" aria-pressed="false">Different email</button>
+  </div>
+  <button type="button" id="pier-sound" aria-pressed="false" hidden>
+   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+    <path class="off" d="m16 10 5 5m0-5-5 5"/>
+    <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+   </svg>
+   <span>Sound off</span>
+  </button>
+ </div>
+ </section>
+ <section id="journey" aria-labelledby="journey-title">
+ <h2 class="journey-title" id="journey-title">From checkout to Telegram</h2>
+ <div class="pier-stage" aria-hidden="true"><canvas class="pier-canvas"></canvas></div>
+ <div class="journey-route" role="group" aria-label="Member journey steps" hidden>
+  <div class="flight" aria-hidden="true"><i></i></div>
+  <button type="button">Payment</button>
+  <button type="button">Match</button>
+  <button type="button">Invite</button>
+  <button type="button">Welcome</button>
+  <button type="button">Manage</button>
+ </div>
+ <div class="journey-ticket">
+  <div class="journey-body">
+   <div class="journey-stop" data-stop="payment" data-next="Match the account">
+    <span>01 / 05 &nbsp; Stripe checkout</span>
+    <h3>Maya’s payment went through.</h3>
+    <p>You check the payment in Stripe. Which Telegram account belongs to Maya?</p>
+   </div>
+   <div class="journey-stop" data-stop="match" data-next="See the invitation">
+    <span>02 / 05 &nbsp; Account check</span>
+    <h3>Which account is Maya’s?</h3>
+    <p>You match her private request to the purchase and confirm which Telegram account she wants to use.</p>
+   </div>
+   <div class="journey-stop" data-stop="hold" data-next="See owner review">
+    <span>02 / 05 &nbsp; Different email</span>
+    <h3>“I paid with another email.”</h3>
+    <p>You hold the invite and email the buyer at the address on the order. If the match is still unclear, you ask the owner to verify it.</p>
+   </div>
+   <div class="journey-stop" data-stop="review" data-next="See the invitation">
+    <span>02 / 05 &nbsp; Example after review</span>
+    <h3>The owner confirms the match.</h3>
+    <p>Maya replies from the email on the order. The owner verifies her account. She can join without paying again.</p>
+   </div>
+   <div class="journey-stop" data-stop="invite" data-next="See Maya join">
+    <span>03 / 05 &nbsp; Private invitation</span>
+    <h3>One private invite for Maya.</h3>
+    <p>You send Maya a single-use link privately. She could forward it before using it, so you check who joins.</p>
+   </div>
+   <div class="journey-stop" data-stop="welcome" data-next="After launch">
+    <span>04 / 05 &nbsp; Onboarding</span>
+    <h3>Maya’s in. Where does she start?</h3>
+    <p>You confirm the right account joined, welcome Maya and show her the first research post and where to ask questions.</p>
+   </div>
+   <div class="journey-stop" data-stop="manage" data-next="Start over">
+    <span>05 / 05 &nbsp; Community management</span>
+    <h3>Maya starts a discussion.</h3>
+    <p>You keep replies on topic, point newcomers to Maya’s thread and review who still has access.</p>
+   </div>
+   <button class="action journey-next" type="button" hidden><span></span> <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></button>
+  </div>
+  <div class="journey-stub" hidden>
+   <div data-stamp="payment">
+    Payment received
+   </div>
+   <div data-stamp="match review">
+    Account matched
+   </div>
+   <div data-stamp="hold">
+    Invite on hold
+   </div>
+   <div data-stamp="invite">
+    Single-use invite
+   </div>
+   <div data-stamp="welcome">
+    Member joined
+   </div>
+   <div data-stamp="manage">
+    Community active
+   </div>
+  </div>
+ </div>
+ <p class="demo-note">No payment or invitation is sent.</p>
+ <div class="journey-status" role="status" aria-atomic="true"></div>
+</section>
+</div>
+
+<section class="band" id="telegram-check"><h2>How did members get Telegram access?</h2><div>
+ <p>Printers Lounge members paid once through Stripe. The team checked the payment, matched the buyer to a Telegram account and sent a single-use invitation privately.</p>
+ <p>I built the site in Lovable, configured Stripe checkout and wrote the team’s access checklist. The last step was to check who actually joined, since a buyer could forward an unused invitation.</p>
+</div></section>
+<section class="band"><h2>What if the emails differ?</h2><div>
+ <p>A forwarded receipt can show a payment, but it can’t establish who owns the Telegram account. I ask the moderator to hold the invite, check privately with the buyer and bring any unresolved match to me.</p>
+ <div class="journey-note"><span>Sample note for the owner</span>
+ <blockquote>“Payment confirmed. The request came from a different email and I haven’t been able to verify the account with the buyer. I’m holding the invite. Can you review the match?”</blockquote></div>
+</div></section>
+<section class="band"><h2>What do I manage now?</h2><div>
+ <p>Since launching Printers Lounge in October 2025, I’ve managed onboarding, access reviews and moderation. I show new members where to find the research and follow up privately on access issues.</p>
+
+</div></section>
+
+ <section id="enquire" class="band">
+  <h2>Starting a paid group?</h2>
+  <div><p>Tell me how people pay, where they should land and what you’d like me to manage after launch.</p>
+   <div class="inline"><a class="action" href="mailto:bhagya.rth1203@gmail.com?subject=Paid%20community%20setup&amp;body=Hi%20Bhagya%2C%0D%0A%0D%0APlatform%3A%20%0D%0APayment%20process%3A%20%0D%0AWhat%20members%20should%20see%3A%20%0D%0AWhat%20guests%20should%20see%3A%20%0D%0AWhat%20I%20need%20managed%20after%20launch%3A%20%0D%0A">Email about my launch <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+   <a class="link" href="index.html#work">All projects <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a></div>
+   <a class="link" href="mailto:bhagya.rth1203@gmail.com">bhagya.rth1203@gmail.com</a>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 Bhagya Rathnasekara</span><a class="privacy-link" href="privacy.html">Privacy &amp; Credits</a><a href="https://www.linkedin.com/in/bhagya-rathnasekara">LinkedIn ↗</a><button class="use-system" hidden>Use device theme</button><a href="#top">Back to top ↑</a></footer>
+</body></html>

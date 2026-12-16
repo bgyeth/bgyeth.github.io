@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="light dark">
+<script>(() => {
+  let mode;
+  try { mode = localStorage.getItem('bhagya.portfolio.light'); } catch {}
+  if (mode !== 'day' && mode !== 'night') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+  document.documentElement.dataset.theme = mode;
+})();</script>
+<meta name="robots" content="index,follow">
+<title>Missing CRM leads | Webhook repair and duplicate check | Bhagya Rathnasekara</title>
+<meta name="description" content="Follow a fictional lead from a rejected form submission to one saved CRM contact. Bhagya Rathnasekara shows the email mapping fix and duplicate check.">
+<meta property="og:title" content="Missing CRM leads | Webhook repair and duplicate check | Bhagya Rathnasekara">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Follow a fictional lead from a rejected form submission to one saved CRM contact. Bhagya Rathnasekara shows the email mapping fix and duplicate check.">
+<meta property="og:image" content="https://bgyeth.github.io/share-crm-repair.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The form went through. Why is the lead missing? A fictional CRM repair demo with two monitors and a disconnected cable.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="sunset-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="sunset-32.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why did the CRM reject this lead?", "description": "Follow a fictional lead from a rejected form submission to one saved CRM contact. Bhagya Rathnasekara shows the email mapping fix and duplicate check.", "author": {"@type": "Person", "name": "Bhagya Rathnasekara", "image": "https://bgyeth.github.io/bhagya.jpeg", "sameAs": ["https://www.linkedin.com/in/bhagya-rathnasekara"], "knowsAbout": ["n8n", "Make", "CRM workflow repair", "Paid community management", "Discord", "Telegram", "Stripe checkout", "Apify"], "url": "https://bgyeth.github.io/#about"}, "image": "https://bgyeth.github.io/share-crm-repair.jpg", "inLanguage": "en", "mainEntityOfPage": "https://bgyeth.github.io/crm-repair.html", "about": {"@type": "Thing", "name": "CRM webhook field mapping and duplicate checks"}, "url": "https://bgyeth.github.io/crm-repair.html"}</script>
+<script defer src="story.js?v=9da1be60"></script>
+<script defer src="repair.js?v=c5ec660b"></script>
+<link rel="stylesheet" href="portfolio.css?v=cbabb36f">
+<link rel="stylesheet" href="repair.css?v=b3735473">
+<link rel="canonical" href="https://bgyeth.github.io/crm-repair.html">
+<meta property="og:url" content="https://bgyeth.github.io/crm-repair.html">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:title" content="Missing CRM leads | Webhook repair and duplicate check | Bhagya Rathnasekara">
+<meta name="twitter:description" content="Follow a fictional lead from a rejected form submission to one saved CRM contact. Bhagya Rathnasekara shows the email mapping fix and duplicate check.">
+<meta name="twitter:image" content="https://bgyeth.github.io/share-crm-repair.jpg">
+<meta name="twitter:image:alt" content="The form went through. Why is the lead missing? A fictional CRM repair demo with two monitors and a disconnected cable.">
+</head>
+<body id="top" data-project="crm-repair">
+
+<header>
+ <a class="skip" href="#main">Skip to main content</a>
+ <a class="name" href="index.html" aria-label="Bhagya Rathnasekara, home"><svg class="sig" viewBox="0 0 76 52" aria-hidden="true"><path pathLength="1" d="M5 43C17 19 21 2 26 4S12 46 10 44 22 11 43 5 44 16 22 26C43 16 43 29 25 39S3 39 19 36Q30 34 48 18C53 15 40 38 40 40Q52 10 67 8C76 8 61 21 50 26Q55 38 72 40M5 49Q31 42 62 46"/></svg>Bhagya Rathnasekara</a>
+ <button class="menu-toggle" hidden aria-controls="page-links" aria-expanded="false" type="button">Menu<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+ <nav id="page-links" class="topnav" aria-label="Page"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#questions">FAQ</a><a href="index.html#contact">Hiring</a><a class="menu-resume" href="Bhagya-Rathnasekara.pdf">Résumé (PDF) <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a></nav>
+ <a class="cv-direct" href="Bhagya-Rathnasekara.pdf" aria-label="View résumé (PDF)">Résumé <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+ <button class="theme-switch" type="button" hidden aria-label="Switch to daylight">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges">
+   <g class="morning">
+    <path fill="#ffda87" d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 4h3v3H4zM17 4h3v3h-3zM4 17h3v3H4zM17 17h3v3h-3zM9 7h6v2h2v6h-2v2H9v-2H7V9h2z"/>
+    <path fill="#fff7cb" d="M9 9h6v6H9z"/>
+   </g>
+   <g class="evening">
+    <path fill="#23345a" d="M9 2h5v2h-3v3H9v6h2v2h2v2h6v-2h3v2h-2v3h-4v2H8v-2H5v-3H3V8h2V5h4z"/>
+    <path fill="#5873a0" d="M17 4h2v2h2v2h-2v2h-2V8h-2V6h2zM13 11h2v2h-2z"/>
+   </g>
+  </svg>
+ </button>
+</header>
+<main id="main" tabindex="-1" class="story">
+ <section class="feature">
+  <div><div class="meta">CRM repair <span>Local test · Fictional lead</span></div>
+  <h1>Why did the CRM reject this lead?</h1>
+  <p>Alex’s email reached the webhook. The workflow never copied it into the CRM’s required email field.</p></div>
+  <section class="bench" id="demo" data-run="rejected" aria-label="Interactive CRM repair">
+ <button type="button" id="relay-sound" aria-label="Sound off" aria-pressed="false" hidden>
+   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+    <path class="off" d="m16 10 5 5m0-5-5 5"/>
+    <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+   </svg>
+   <span>Sound off</span>
+  </button>
+ <div class="relay-stage" aria-hidden="true" hidden><canvas></canvas></div>
+ <div class="lead-route">
+  <div class="endpoint source">
+   <h2>Lead form <code>work_email</code></h2>
+   <span id="form-value">alex@example.test</span>
+  </div>
+  <div class="endpoint destination">
+   <h2>CRM contact <code>contacts.email</code></h2>
+   <span id="crm-value">Empty field</span>
+  </div>
+ </div>
+ <div class="test-controls">
+  <div class="outcome" role="status" aria-atomic="true">
+   <div class="run-label"><span id="run">Run 01</span><span id="total">0 contacts</span></div>
+   <h2 id="outcome">Submission rejected</h2>
+   <p id="explain">The CRM returned HTTP 422. Map the email to the required field and try again.</p>
+  </div>
+  <button class="action" id="step" hidden><span>Map email and retest</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  <noscript><a class="link" href="#record">Read all three test results ↓</a></noscript>
+ </div>
+ <div class="demo-caption"><span>DEMO-014 · Browser simulation</span><span>No data leaves this page.</span></div>
+</section>
+
+ </section>
+ <section class="band test-record" id="record">
+ <div><h2>What did the test prove?</h2>
+ <p class="fine">The original local test used one fictional lead. The walkthrough above recreates those results.</p></div>
+ <div>
+  <p>After the fix, I sent the same submission twice. Both runs returned contact #1 with Alex’s email.</p>
+  <ol class="ledger">
+   <li><span>01</span><div><h3>Rejected</h3><p>The webhook received <code>work_email</code>. The CRM rejected the empty <code>contacts.email</code> field with HTTP 422.</p></div><b>0 contacts</b></li>
+   <li><span>02</span><div><h3>Saved</h3><p>I mapped <code>work_email</code> to <code>contacts.email</code>, sent DEMO-014 again and checked the address on contact #1.</p></div><b>1 contact</b></li>
+   <li><span>03</span><div><h3>Matched</h3><p>I replayed DEMO-014. The CRM matched contact #1 and the count stayed at one.</p></div><b>1 contact</b></li>
+  </ol>
+ </div>
+</section>
+<section class="band">
+ <h2>How do you find a missing lead?</h2>
+ <div>
+  <p>I compare what the form captured, what the webhook received and what the CRM saved. If the email reached the webhook but the CRM field is empty, I check the field mapping first.</p>
+  <p>Before replaying a failed submission, I check whether a contact already exists and how the workflow handles a repeat. A second submission could also trigger another welcome email.</p>
+ </div>
+</section>
+<section class="band">
+ <h2>What would I get after a repair?</h2>
+ <div>
+  <p>For an n8n or Make workflow, I’d give you the field I changed, the before-and-after test results and the steps to repeat the check. I’d flag anything I couldn’t verify.</p>
+  <p>This example tested a repeat of the same submission. A new form submission from the same person needs a separate check against your CRM’s matching rules.</p>
+ </div>
+</section>
+
+ <section id="enquire" class="band">
+  <h2>Are leads missing from your CRM?</h2>
+  <div><p>Tell me which form and CRM you use, what should have arrived and what you found instead. A fictional example is enough. Leave out customer details and passwords.</p>
+   <div class="inline"><a class="action" href="mailto:bhagya.rth1203@gmail.com?subject=Workflow%20repair&amp;body=Hi%20Bhagya%2C%0D%0A%0D%0AForm%20or%20lead%20source%3A%20%0D%0AAutomation%20tool%20and%20CRM%3A%20%0D%0AExpected%20result%3A%20%0D%0AWhat%20happened%20instead%3A%20%0D%0A">Email about CRM repair <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+   <a class="link" href="index.html#work">All projects <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a></div>
+   <a class="link" href="mailto:bhagya.rth1203@gmail.com">bhagya.rth1203@gmail.com</a>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 Bhagya Rathnasekara</span><a class="privacy-link" href="privacy.html">Privacy &amp; Credits</a><a href="https://www.linkedin.com/in/bhagya-rathnasekara">LinkedIn ↗</a><button class="use-system" hidden>Use device theme</button><a href="#top">Back to top ↑</a></footer>
+</body></html>

@@ -1,0 +1,26 @@
+/* Match the reading sections and the two site themes without a demo scene. */
+body[data-project=privacy]{width:100%;--accent:#bda7ff;background:linear-gradient(#0a1026,transparent 26rem)}
+:root[data-theme=day]{color-scheme:light;--night:#faf9f6;--pale:#3d4a56;--rule:#d4d8d9;color:#192636}
+[data-theme=day] body[data-project=privacy]{--accent:#314a96;background:linear-gradient(#fff4db,transparent 26rem)}
+.story{width:var(--page);margin:auto;padding-top:var(--nav);overflow-wrap:anywhere}
+.notice-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:clamp(38px,6vw,84px)}
+.notice-heading img{image-rendering:pixelated;flex:none}
+.notice-heading .meta{gap:.35em;color:var(--sand)}
+.notice-heading h1{font-size:clamp(36px,6vw,82px);margin-top:12px;letter-spacing:-.047em}
+.story .band{padding-block:clamp(32px,4.4vw,64px)}
+.story .band>div{min-width:0}
+.story .band p{max-width:58ch}
+.story .band h2{max-width:none;padding-right:16px}
+.story p a{display:inline;color:var(--accent);text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
+.story p a:hover,.story .link:hover{color:var(--sand)}
+.story p strong{font-weight:600}
+@media(max-width:760px){
+ .notice-heading img{width:48px;height:48px}
+ .notice-heading{gap:10px}
+ .notice-heading .meta{font-size:14px}
+ .notice-heading h1{font-size:clamp(32px,8.55vw,48px)}
+ .story .band h2{padding-right:0}
+}
+@container folio (width < 20em){
+ .notice-heading img{display:none}
+}

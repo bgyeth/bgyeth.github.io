@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="light dark">
+<script>(() => {
+  let mode;
+  try { mode = localStorage.getItem('bhagya.portfolio.light'); } catch {}
+  if (mode !== 'day' && mode !== 'night') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+  document.documentElement.dataset.theme = mode;
+})();</script>
+<meta name="robots" content="index,follow">
+<title>Discord and Telegram community management | Fast Launch Digital | Bhagya Rathnasekara</title>
+<meta name="description" content="How Bhagya Rathnasekara managed a paid community of 500+ members at Fast Launch Digital, with examples of onboarding, member updates and a resource library.">
+<meta property="og:title" content="Discord and Telegram community management | Fast Launch Digital | Bhagya Rathnasekara">
+<meta property="og:type" content="article">
+<meta property="og:description" content="How Bhagya Rathnasekara managed a paid community of 500+ members at Fast Launch Digital, with examples of onboarding, member updates and a resource library.">
+<meta property="og:image" content="https://bgyeth.github.io/share-fast-launch-digital.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Managing a paid community of 500+ members. Fast Launch Digital’s community illustrated as a library.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="16x16" href="sunset-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="sunset-32.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Managing a paid community on Discord and Telegram", "description": "How Bhagya Rathnasekara managed a paid community of 500+ members at Fast Launch Digital, with examples of onboarding, member updates and a resource library.", "author": {"@type": "Person", "name": "Bhagya Rathnasekara", "image": "https://bgyeth.github.io/bhagya.jpeg", "sameAs": ["https://www.linkedin.com/in/bhagya-rathnasekara"], "knowsAbout": ["n8n", "Make", "CRM workflow repair", "Paid community management", "Discord", "Telegram", "Stripe checkout", "Apify"], "url": "https://bgyeth.github.io/#about"}, "image": "https://bgyeth.github.io/share-fast-launch-digital.jpg", "inLanguage": "en", "mainEntityOfPage": "https://bgyeth.github.io/fast-launch-digital.html", "about": [{"@type": "Organization", "name": "Fast Launch Digital"}, {"@type": "Thing", "name": "Paid community management on Discord and Telegram"}], "url": "https://bgyeth.github.io/fast-launch-digital.html"}</script>
+<script defer src="story.js?v=9da1be60"></script>
+<script defer src="community.js?v=f34013a6"></script>
+<link rel="stylesheet" href="portfolio.css?v=cbabb36f">
+<link rel="stylesheet" href="community.css?v=cc335055">
+<link rel="canonical" href="https://bgyeth.github.io/fast-launch-digital.html">
+<meta property="og:url" content="https://bgyeth.github.io/fast-launch-digital.html">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:title" content="Discord and Telegram community management | Fast Launch Digital | Bhagya Rathnasekara">
+<meta name="twitter:description" content="How Bhagya Rathnasekara managed a paid community of 500+ members at Fast Launch Digital, with examples of onboarding, member updates and a resource library.">
+<meta name="twitter:image" content="https://bgyeth.github.io/share-fast-launch-digital.jpg">
+<meta name="twitter:image:alt" content="Managing a paid community of 500+ members. Fast Launch Digital’s community illustrated as a library.">
+</head>
+<body id="top" data-project="fast-launch-digital">
+
+<header>
+ <a class="skip" href="#main">Skip to main content</a>
+ <a class="name" href="index.html" aria-label="Bhagya Rathnasekara, home"><svg class="sig" viewBox="0 0 76 52" aria-hidden="true"><path pathLength="1" d="M5 43C17 19 21 2 26 4S12 46 10 44 22 11 43 5 44 16 22 26C43 16 43 29 25 39S3 39 19 36Q30 34 48 18C53 15 40 38 40 40Q52 10 67 8C76 8 61 21 50 26Q55 38 72 40M5 49Q31 42 62 46"/></svg>Bhagya Rathnasekara</a>
+ <button class="menu-toggle" hidden aria-controls="page-links" aria-expanded="false" type="button">Menu<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h18M1 10h18M1 16h18"/><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+ <nav id="page-links" class="topnav" aria-label="Page"><a href="index.html#work">Projects</a><a href="index.html#about">About</a><a href="index.html#questions">FAQ</a><a href="index.html#contact">Hiring</a><a class="menu-resume" href="Bhagya-Rathnasekara.pdf">Résumé (PDF) <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a></nav>
+ <a class="cv-direct" href="Bhagya-Rathnasekara.pdf" aria-label="View résumé (PDF)">Résumé <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+ <button class="theme-switch" type="button" hidden aria-label="Switch to daylight">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" shape-rendering="crispEdges">
+   <g class="morning">
+    <path fill="#ffda87" d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4 4h3v3H4zM17 4h3v3h-3zM4 17h3v3H4zM17 17h3v3h-3zM9 7h6v2h2v6h-2v2H9v-2H7V9h2z"/>
+    <path fill="#fff7cb" d="M9 9h6v6H9z"/>
+   </g>
+   <g class="evening">
+    <path fill="#23345a" d="M9 2h5v2h-3v3H9v6h2v2h2v2h6v-2h3v2h-2v3h-4v2H8v-2H5v-3H3V8h2V5h4z"/>
+    <path fill="#5873a0" d="M17 4h2v2h2v2h-2v2h-2V8h-2V6h2zM13 11h2v2h-2z"/>
+   </g>
+  </svg>
+ </button>
+</header>
+<main id="main" tabindex="-1" class="story">
+<div class="reading-room"> <section class="feature">
+  <div><div class="meta">Fast Launch Digital <span>Community Operations Manager</span></div>
+  <h1>Managing a paid community on Discord and Telegram</h1>
+  <p>I managed a finance education community of 500+ members. I welcomed newcomers, led discussions and turned repeat questions into step-by-step guides.</p><span class="role-dates"><time datetime="2022-08">August 2022</time> to <time datetime="2025-05">May 2025</time></span></div>
+  
+ </section>
+  <div class="library-stage" aria-hidden="true" hidden><canvas></canvas></div>
+ <section class="inside" id="community" aria-labelledby="inside-title">
+  <h2 id="inside-title">Sample channels</h2>
+  <div class="library-tools">
+   <div class="library-actions">
+    <button type="button" id="room-replay" aria-label="Replay scene" hidden>
+     <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1 6M3 3v5h5"/></svg><span>Replay</span>
+    </button>
+    <button type="button" id="room-sound" aria-label="Sound off" aria-pressed="false" hidden>
+   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+    <path class="off" d="m16 10 5 5m0-5-5 5"/>
+    <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+   </svg>
+   <span>Sound off</span>
+  </button>
+   </div>
+   <div role="group" class="channel-list" aria-label="Sample community channels">
+    <a id="tab-welcome" href="#welcome"><span aria-hidden="true">#</span>Welcome</a>
+    <a id="tab-updates" href="#updates"><span aria-hidden="true">#</span>Updates</a>
+    <a id="tab-resources" href="#resources"><span aria-hidden="true">#</span>Resources</a>
+   </div>
+  </div>
+  <div class="channel-posts">
+   <section class="channel" id="welcome" aria-labelledby="tab-welcome">
+    <div class="member-post">
+     <h3>Joining your first workshop?</h3>
+     <p>Share one goal in <strong>#introductions</strong>. Try “I’m joining from my phone. Anyone else following along on mobile?” If that’s you, say hello.</p>
+    </div>
+    <div class="manager-note">
+     <h4>How I’d make the first connection</h4>
+     <p>I’d look for an introduction with no replies, introduce two members joining on mobile and send them the phone walkthrough. After the workshop, I’d check how it went.</p>
+    </div>
+   </section>
+   <section class="channel" id="updates" aria-labelledby="tab-updates">
+    <div class="member-post">
+     <h3>Same project, different conclusions?</h3>
+     <p>Pick one claim from this week’s project. Before I share my notes, tell us which source you checked, what it confirmed and what’s still unclear.</p>
+    </div>
+    <div class="manager-note">
+     <h4>How I’d lead the discussion</h4>
+     <p>I’d compare two answers and ask which source led each member to their conclusion. We’d work through the disagreement together in the next session.</p>
+    </div>
+   </section>
+   <section class="channel" id="resources" aria-labelledby="tab-resources">
+    <div class="member-post">
+     <h3>Need the right walkthrough?</h3>
+     <p>Find your exchange in <strong>#resources</strong>, then choose mobile or desktop. Workshop replays are listed by topic and date. Portfolio lessons are grouped by risk level.</p>
+    </div>
+    <div class="manager-note">
+     <h4>How I’d keep the guide useful</h4>
+     <p>If a menu changed, I’d check the new steps and pin a correction with the exact video timestamp. I’d test the update from a member account before marking it fixed.</p>
+    </div>
+   </section>
+  </div>
+  <p class="sample-credit">I wrote these sample posts for this case study to keep member conversations private.</p>
+ </section>
+</div>
+<section class="band field-note editorial" id="member-feedback">
+ <div><span class="role-dates">Fast Launch Digital · 2026</span>
+  <h2>How do I choose what to cover next?</h2></div>
+ <div>
+  <p>I use member feedback to plan discussions. In a later project with Fast Launch Digital, I published weekly market recaps and worked examples, including a fee breakdown. Then I asked members what they’d change about the community going into 2027.</p>
+  <p>One member wanted to work through a project with the group and compare research notes. My next step would be to give everyone the same claim to check, then share my reasoning after they’ve had a go.</p>
+  <a class="link" href="#updates">Read the sample discussion prompt <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a>
+ </div>
+</section>
+<section class="band field-note" id="onboarding">
+ <h2>How did I onboard new members?</h2>
+ <div>
+  <p>At Fast Launch Digital, I guided new members through the rules, introductions and learning materials, then checked in early to see what they’d tried.</p>
+  <p>A member who hadn’t found the guide needed a clearer starting point. A member who’d followed it and got stuck needed me to look at the step they were on.</p>
+ </div>
+</section>
+<section class="band field-note" id="library">
+ <h2>How did I handle repeat questions?</h2>
+ <div>
+  <p>I turned repeated questions into step-by-step guides for the exchanges members actually used. Two people could be trying to do the same thing and see completely different menus.</p>
+  <p>I set up a dedicated resource channel, organised portfolio lessons by risk level and kept the FAQ and pinned links current. A new member could start there without searching months of chat.</p>
+ </div>
+</section>
+<section class="band field-note" id="moderation">
+ <h2>When would I involve the owner?</h2>
+ <div>
+  <p>I handle routine moderation and access checks. If a member has a replay link but can’t watch the workshop, I check their role privately. When the plan terms are unclear, I send the owner a question like this.</p>
+  <figure id="owner-update">
+   <figcaption>Sample message to the owner</figcaption>
+   <blockquote>“The replay is pinned and the link works. One member still gets an access error. Does their plan include this workshop? I’ve left their permissions unchanged.”</blockquote>
+  </figure>
+  <p>If the workshop is included, I ask the member to try again after the approved change. Otherwise, I explain their plan privately and clarify the pinned post for everyone.</p>
+ </div>
+</section>
+
+ <section id="enquire" class="band">
+  <h2>Need a community manager?</h2>
+  <div><p>Tell me which platform you use, how busy the group is and what you want to hand over. I’ll reply with what I can run day to day and which decisions I’d leave with you.</p>
+   <div class="inline"><a class="action" href="mailto:bhagya.rth1203@gmail.com?subject=Ongoing%20community%20management&amp;body=Hi%20Bhagya%2C%0D%0A%0D%0ACommunity%20platform%3A%20%0D%0ATypical%20daily%20activity%3A%20%0D%0AWhat%20I%20want%20to%20hand%20over%3A%20%0D%0AWhat%20needs%20my%20approval%3A%20%0D%0A">Tell me about your community <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
+   <a class="link" href="index.html#work">All projects <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a></div>
+   <a class="link" href="mailto:bhagya.rth1203@gmail.com">bhagya.rth1203@gmail.com</a>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 Bhagya Rathnasekara</span><a class="privacy-link" href="privacy.html">Privacy &amp; Credits</a><a href="https://www.linkedin.com/in/bhagya-rathnasekara">LinkedIn ↗</a><button class="use-system" hidden>Use device theme</button><a href="#top">Back to top ↑</a></footer>
+</body></html>
