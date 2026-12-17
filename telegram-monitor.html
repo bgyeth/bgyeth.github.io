@@ -65,7 +65,7 @@
 <div class="headland"> <section class="feature">
   <div><div class="meta">Telegram channel monitor <span>Apify and n8n</span></div>
   <h1>Why did I get the same alert twice?</h1>
-  <p>I built a monitor for public Telegram channels. It skips post IDs it’s already seen.</p></div>
+  <p>Two checks can pick up the same Telegram post. I built a monitor for public channels that skips post IDs it’s already seen.</p></div>
   <div class="monitor-controls" hidden>
  <fieldset>
   <legend>Choose a keyword</legend>
@@ -132,23 +132,23 @@
 </section>
 </div>
 
-<section class="band"><h2>What did I build?</h2><div>
- <p>I built the Telegram Public Channel Monitor on Apify. It reads recent posts from one public channel per run, removes repeated message IDs in that batch and returns the newest posts first.</p>
+<section class="band"><h2>What does the Telegram monitor check?</h2><div>
+ <p>My Telegram Public Channel Monitor on Apify reads recent posts from one public channel per run. It removes duplicate message IDs from that batch and lists the newest posts first.</p>
  <a class="link" href="https://apify.com/bgy_1203/telegram-public-channel-monitor">View my Apify Actor <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
  <h3>How do the alerts work?</h3>
- <p>The companion n8n workflow schedules checks, remembers post IDs for each channel and looks for keywords in new posts. A match triggers a Telegram alert.</p>
+ <p>My n8n workflow checks new posts on a schedule and sends a Telegram alert when a post matches your keywords.</p>
  <div class="inline"><a class="link" href="https://github.com/bgyeth/telegram-public-channel-monitor-n8n">See the workflow on GitHub <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a><a class="link" href="https://github.com/bgyeth/telegram-public-channel-monitor-n8n/blob/main/SETUP-GUIDE.md">Setup guide <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a></div>
 </div></section>
 <section class="band"><h2>How does n8n prevent a second alert?</h2><div>
- <p>Two scheduled checks can pick up the same post. The Apify Actor removes duplicates within one run. To stop a second alert later, the n8n workflow needs to remember what it saw on the previous run.</p>
+ <p>n8n remembers the post IDs it’s seen in each channel. With “workshop” selected, the demo flags post #42 once. The next time it sees #42, it skips it.</p>
  <div class="post-record">
   <h3>What if someone posts the same words again?</h3>
-  <p>That’s a new post with a new ID. It can still trigger an alert. If you want to catch repeated wording too, I’d treat that as a separate rule and test it against your examples.</p>
+  <p>A new post gets a new ID, so it can trigger another alert even if the wording is identical. Filtering repeated text would need a separate rule.</p>
  </div>
 </div></section>
 <section class="band"><h2>Can I use this for my channel?</h2><div>
- <p>Yes, if the channel is public. The Actor reads one public Telegram channel per run. It can’t read private groups or direct messages.</p>
- <h3>Can I choose what gets through?</h3>
+ <p>Yes, if it’s a public Telegram channel. This monitor can’t read private groups or direct messages.</p>
+ <h3>Can I choose the keywords and schedule?</h3>
  <p>Yes. We can choose the keywords and how often to check. I’d test a matching post, an unrelated post and a repeat, then show your team where to change the settings.</p>
 </div></section>
 

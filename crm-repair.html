@@ -100,10 +100,10 @@
 
  </section>
  <section class="band test-record" id="record">
- <div><h2>What did the test prove?</h2>
+ <div><h2>Did the replay create a second contact?</h2>
  <p class="fine">The original local test used one fictional lead. The walkthrough above recreates those results.</p></div>
  <div>
-  <p>After the fix, I sent the same submission twice. Both runs returned contact #1 with Alex’s email.</p>
+  <p>No. I sent the same submission twice after the fix. Both runs returned contact #1 with Alex’s email.</p>
   <ol class="ledger">
    <li><span>01</span><div><h3>Rejected</h3><p>The webhook received <code>work_email</code>. The CRM rejected the empty <code>contacts.email</code> field with HTTP 422.</p></div><b>0 contacts</b></li>
    <li><span>02</span><div><h3>Saved</h3><p>I mapped <code>work_email</code> to <code>contacts.email</code>, sent DEMO-014 again and checked the address on contact #1.</p></div><b>1 contact</b></li>
@@ -121,8 +121,8 @@
 <section class="band">
  <h2>What would I get after a repair?</h2>
  <div>
-  <p>For an n8n or Make workflow, I’d give you the field I changed, the before-and-after test results and the steps to repeat the check. I’d flag anything I couldn’t verify.</p>
-  <p>This example tested a repeat of the same submission. A new form submission from the same person needs a separate check against your CRM’s matching rules.</p>
+  <p>For an n8n or Make repair, I’d send a short note showing what I changed, the test results before and after, and how to repeat the check. I’d flag anything I couldn’t verify.</p>
+  <p>If Alex fills in the form again, that’s a new submission. Whether it updates the same contact depends on your CRM’s matching rules.</p>
  </div>
 </section>
 
