@@ -1,0 +1,15 @@
+body[data-project="workshop-access-review"] { width:100%; background:var(--sea) }
+main p+blockquote { margin-top:.8em }
+main blockquote { padding-inline-start:1em; border-inline-start:3px solid var(--lilac) }
+main .voice .step { flex-wrap:wrap; row-gap:6px }
+main #workshop h1 { font-size:clamp(30px,3.92vw,60px) }
+main #rae h2,main #email h2 { font-size:clamp(30px,3.76vw,58px) }
+@media(max-width:760px) {
+  main #workshop h1 { font-size:clamp(26px,8.84vw,49px) }
+  main #rae h2,main #email h2 { font-size:clamp(26px,8.42vw,45px) }
+  main .step { font-size:clamp(12px,3.42vw,14px) }
+  .step .separator { margin-inline:.14em }
+}
+@media(max-width:360px) {
+  main .voice .step { flex-wrap:nowrap }
+}
