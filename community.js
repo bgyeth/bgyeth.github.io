@@ -160,11 +160,16 @@ window.openReadingRoom = function openReadingRoom(room) {
     line(x,top,x,y-8,ink,2);line(x+1,top,x+1,y-8,'#aa6251');
     for(let j=0;j<3;j++)box(x-1,y-19+5*j,4,2,gold);
     box(x-4,y-10,10,9,ink);box(x-2,y-9,6,5,amber);
-    flare(x,y,37,'#ffb56b50');
+    if(!day)flare(x,y,37,'#ffb56b50');
     for(let j=0;j<9;j++){
       box(x-5-j,y-5+j,12+2*j,1,ink);
       box(x-4-j,y-4+j,10+2*j,1,j<7?'#88433d':amber);
       box(x-2-j/2,y-4+j,2,1,'#ed9657');
+    }
+    if(day){
+      // The unlit brass shade has a dark underside in daylight.
+      box(x-13,y+4,28,2,amber);box(x-10,y+6,22,1,wine);
+      return;
     }
     box(x-13,y+4,28,2,gold);box(x-10,y+6,22,1,paper);
     disc(x,y+7,5,3,'#fff6c3');
