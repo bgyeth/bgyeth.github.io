@@ -112,14 +112,14 @@
  </div>
 </section>
 <section class="band">
- <h2>How do you find a missing lead?</h2>
+ <h2>Tracing the missing email</h2>
  <div>
   <p>I compare what the form captured, what the webhook received and what the CRM saved. If the email reached the webhook but the CRM field is empty, I check the field mapping first.</p>
   <p>Before replaying a failed submission, I check whether a contact already exists and how the workflow handles a repeat. A second submission could also trigger another welcome email.</p>
  </div>
 </section>
 <section class="band">
- <h2>What did this test leave open?</h2>
+ <h2>One contact can still get two emails</h2>
  <div>
   <p>I checked the contact count and the saved email address. This demo doesn’t send email, so it can’t tell me whether a replay would trigger a second welcome message.</p>
   <p>If Alex fills in the form again, that’s a new submission. Whether it updates the same contact depends on your CRM’s matching rules.</p>
@@ -127,7 +127,7 @@
 </section>
 
  <section id="enquire" class="band">
-  <h2>What would you test next?</h2>
+  <h2>The next check</h2>
   <div><p>I’d try a new submission from the same person and check both the contact record and the email history. A single contact in the CRM doesn’t tell me how many emails the customer received.</p>
    <div class="inline"><a class="action" href="mailto:bhagya.rth1203@gmail.com?subject=Customer%20operations%20role">Discuss a role <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
    <a class="link" href="/#work">All projects <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a></div>

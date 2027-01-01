@@ -40,13 +40,13 @@ main blockquote p {font-size:clamp(19px,1.61vw,24px);font-weight:520;color:var(-
 .punch .lit {background:var(--flare)}
 .ticket {
   grid-area:image;position:relative;isolation:isolate;overflow:hidden;
-  background:#fee4c8;border-radius:clamp(10px,1.3vw,20px);
-  --cut:clamp(8px,1vw,15px);
-  mask:radial-gradient(circle at left,#0000 var(--cut),black calc(var(--cut) + 1px)) left / 51% 100% no-repeat,
-       radial-gradient(circle at right,#0000 var(--cut),black calc(var(--cut) + 1px)) right / 51% 100% no-repeat;
+  background:var(--sea);border-radius:clamp(10px,1.3vw,20px)
 }
-.ticket img {display:block;width:100%;height:auto}
-.ticket:after {content:"";position:absolute;inset:0 7.8% 0 auto;width:2px;background:repeating-linear-gradient(to bottom,#71377038 0 7px,transparent 7px 14px)}
+.ticket img {display:block;width:100%;height:auto;image-rendering:pixelated}
+@media screen {
+  .ticket.postcard img {display:none}
+  .ticket.postcard .art-replay:focus-visible {outline-offset:-4px;outline-color:#fff}
+}
 .paper {display:inline-flex;min-height:48px;margin-top:16px;font-size:clamp(15px,1.14vw,17px);color:var(--lilac);flex-wrap:wrap;gap:5px 9px;line-height:1.3}
 .paper span {font-size:.83em;color:var(--quiet);font-weight:500}
 .paper:hover {text-decoration:underline;text-underline-offset:.22em}
@@ -82,7 +82,7 @@ body>footer :is(a,button):hover {color:var(--title)}
 }
 @media(max-width:360px) {.punch i {width:5px;height:5px}.step{font-size:12px}.paper{font-size:14px}}
 @media print {
-  body>header,body>footer,.paper,.ask {display:none}
+  body>header,body>footer,.paper,.ask,.ticket canvas,.ticket .art-replay {display:none}
   :root {--sea:white;--title:#172536;--copy:#172536;--lilac:#382294;--flare:#943234}
   .scene {break-inside:avoid}
 }

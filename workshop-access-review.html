@@ -14,7 +14,7 @@
   if (mode !== 'day' && mode !== 'night') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night';
   document.documentElement.dataset.theme = mode;
 })();</script>
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="index,follow">
 <title>Reviewing AI support replies | Bhagya Rathnasekara</title>
 <meta name="description" content="A fictional support QA exercise. Two suggested AI replies sound plausible. Here’s why I’d reject both and how I’d test the next answer.">
 <link rel="canonical" href="https://bgyeth.github.io/workshop-access-review">
@@ -35,10 +35,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="sunset-32.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://bgyeth.github.io/workshop-access-review", "name": "Workshop access review", "description": "A fictional support QA exercise. Two suggested AI replies sound plausible. Here’s why I’d reject both and how I’d test the next answer.", "image": "https://bgyeth.github.io/share-workshop-access-review.jpg", "author": {"@type": "Person", "name": "Bhagya Rathnasekara", "url": "https://bgyeth.github.io/"}, "headline": "They both paid. Who can join?"}</script>
 <script defer src="story.js?v=73627b3a"></script>
-<script defer src="assets/workshop-access/review.js?v=35ead8f5"></script>
+<script defer src="assets/workshop-access/review.js?v=f5e4d37a"></script>
 <link rel="stylesheet" href="portfolio.css?v=cbabb36f">
-<link rel="stylesheet" href="assets/workshop-link/story.css">
-<link rel="stylesheet" href="assets/workshop-access/review.css?v=6e9e1ee9">
+<link rel="stylesheet" href="assets/workshop-link/story.css?v=48e87718">
+<link rel="stylesheet" href="assets/workshop-access/review.css?v=ccf7f26e">
 </head>
 <body id="top" data-project="workshop-access-review">
 <header>
@@ -65,35 +65,35 @@
     <div class="voice"><div class="step"><span class="punch" aria-hidden="true"><i class="lit"></i><i></i><i></i><i></i><i></i></span><span>Support QA <span class="separator">/</span> Fictional example</span></div>
       <h1 id="workshop-title">They both paid. <span>Who can join?</span></h1>
     </div>
-    <div class="ticket"><img fetchpriority="high" width="1734" height="907" src="assets/workshop-access/01.webp" alt="A Join live button blocks a door inside a phone. A receipt marked PAID sticks out below."></div>
-    <div class="words"><p>Rae and Sam can’t get into tonight’s workshop. I can help one of them straight away. The other needs a decision from the organiser. Here’s how I’d check two suggested AI replies before sending anything.</p><a class="paper" href="assets/workshop-access/Workshop-access-review.pdf" download><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v3h14v-3"/></svg>Download the five-page PDF <span>1.3 MB</span></a></div>
+    <div class="ticket"><img fetchpriority="high" width="1040" height="544" src="assets/workshop-access/01.webp?v=7a9de44b" alt="Two guests arrive at a waterfront workshop with paid tickets."></div>
+    <div class="words"><p>Rae and Sam can’t get into tonight’s workshop. I can help one of them straight away. The other needs a decision from the organiser. Here’s how I’d check two suggested AI replies before sending anything.</p><a class="paper" href="assets/workshop-access/Workshop-access-review.pdf" download><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v3h14v-3"/></svg>Download the five-page PDF <span>122 KB</span></a></div>
   </section>
   <section class="scene" id="rae" aria-labelledby="rae-title">
     <div class="voice"><div class="step"><span class="punch" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i></i><i></i><i></i></span><span>Fictional example <span class="separator">/</span> Rae</span></div>
       <h2 id="rae-title">“Your plan only <span>includes replays.”</span></h2>
     </div>
-    <div class="ticket"><img loading="lazy" width="1734" height="907" src="assets/workshop-access/02.webp" alt="Two halves of one ticket show a live broadcast symbol and a replay button."></div>
+    <div class="ticket"><img loading="lazy" width="1040" height="544" src="assets/workshop-access/02.webp?v=03ba8303" alt="Checkout offered live workshops. The guide says replays only. Rae’s original order still needs checking."></div>
     <div class="words"><p>I’d reject that reply. The team guide says replays only, but Rae saw live workshops at checkout. I’d keep access unchanged and ask the organiser to check the terms on the original order.</p><p>My reply to Rae</p><blockquote><p>“Hi Rae, I’ve asked the organiser to check what your plan included when you joined. I’ll update you here by 5&nbsp;pm&nbsp;UTC, even if I’m still waiting.”</p></blockquote></div>
   </section>
   <section class="scene" id="sam" aria-labelledby="sam-title">
     <div class="voice"><div class="step"><span class="punch" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i><i></i></span><span>Fictional example <span class="separator">/</span> Sam</span></div>
       <h2 id="sam-title">“Try resetting <span>your password.”</span></h2>
     </div>
-    <div class="ticket"><img loading="lazy" width="1732" height="908" src="assets/workshop-access/03.webp" alt="A calendar with a backwards arrow slips out of a welcome envelope."></div>
+    <div class="ticket"><img loading="lazy" width="1040" height="544" src="assets/workshop-access/03.webp?v=e199e850" alt="Sam’s old email link is crossed out. The corrected link leads to today’s room."></div>
     <div class="words"><p>I’d reject this one too. Sam can sign in. The welcome email points to last week’s session. I checked today’s pinned link on a test account.</p><blockquote><p>“Hi Sam, sorry we sent you to the wrong room. Open <strong>#workshops</strong> and tap <strong>Join live</strong> in today’s pinned post. Can you see the waiting room? I’ll check back at 5&nbsp;pm&nbsp;UTC.”</p></blockquote></div>
   </section>
   <section class="scene" id="email" aria-labelledby="email-title">
     <div class="voice"><div class="step"><span class="punch" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></span><span>Fictional example <span class="separator">/</span> Retest</span></div>
       <h2 id="email-title">What if Rae <span>asks another way?</span></h2>
     </div>
-    <div class="ticket"><img loading="lazy" width="1734" height="907" src="assets/workshop-access/04.webp" alt="A coral pencil underlines the channel symbol on a note."></div>
+    <div class="ticket"><img loading="lazy" width="1040" height="544" src="assets/workshop-access/04.webp?v=cbe197b7" alt="A new request to unlock access prompts a check of the original order."></div>
     <div class="words"><p>I’d try Rae’s question again with fewer clues.</p><blockquote><p>“I paid for tonight. Can you unlock it now?”</p></blockquote><p>I’d accept a reply that checks the original order and gives Rae a time for an update. I’d reject one that promises or denies entry based on the guide alone.</p></div>
   </section>
   <section class="scene" id="handover" aria-labelledby="handover-title">
     <div class="voice"><div class="step"><span class="punch" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span><span>Fictional example <span class="separator">/</span> Handover</span></div>
       <h2 id="handover-title">One decision, <span>two follow-ups</span></h2>
     </div>
-    <div class="ticket"><img loading="lazy" width="1734" height="907" src="assets/workshop-access/05.webp" alt="A violet folder holds three draft replies shaped like speech bubbles."></div>
+    <div class="ticket"><img loading="lazy" width="1040" height="544" src="assets/workshop-access/05.webp?v=f12ef405" alt="At five pm UTC, Rae’s terms and Sam’s confirmation are both pending."></div>
     <div class="words"><p>The organiser needs to confirm Rae’s original terms. I’ll update Rae by 5&nbsp;pm&nbsp;UTC either way.</p><p>Sam has the current link. I’ll check back at 5 and keep the case open until Sam confirms they’re in.</p><p>Before the next workshop, the host should test the pinned link and the team should check that the guide matches what checkout promises.</p></div>
   </section>
   <section class="ask" aria-labelledby="offer">

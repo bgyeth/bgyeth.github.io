@@ -65,7 +65,7 @@
 <div class="headland"> <section class="feature">
   <div><div class="meta">Telegram channel monitor · Independent build <span>Apify and n8n</span></div>
   <h1>Why did I get the same alert twice?</h1>
-  <p>Two checks can pick up the same Telegram post. I built a monitor for public channels that skips post IDs it’s already seen.</p></div>
+  <p>I used AI to help build a monitor for public Telegram channels. To check for duplicate alerts, I ran the same search twice. Try it below with post #42.</p></div>
   <div class="monitor-controls" hidden>
  <fieldset>
   <legend>Choose a keyword</legend>
@@ -132,29 +132,29 @@
 </section>
 </div>
 
-<section class="band"><h2>What does the Telegram monitor check?</h2><div>
+<section class="band"><h2>Reading public channel posts</h2><div>
  <p>My Telegram Public Channel Monitor on Apify reads recent posts from one public channel per run. It removes duplicate message IDs from that batch and lists the newest posts first.</p>
  <a class="link" href="https://apify.com/bgy_1203/telegram-public-channel-monitor">View my Apify Actor <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
- <h3>How do the alerts work?</h3>
+ <h3>Keyword alerts</h3>
  <p>My n8n workflow checks new posts on a schedule and sends a Telegram alert when a post matches your keywords.</p>
  <div class="inline"><a class="link" href="https://github.com/bgyeth/telegram-public-channel-monitor-n8n">See the workflow on GitHub <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a><a class="link" href="https://github.com/bgyeth/telegram-public-channel-monitor-n8n/blob/main/SETUP-GUIDE.md">Setup guide <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a></div>
 </div></section>
-<section class="band"><h2>How does n8n prevent a second alert?</h2><div>
+<section class="band"><h2>Why the second check skips #42</h2><div>
  <p>n8n remembers the post IDs it’s seen in each channel. With “workshop” selected, the demo flags post #42 once. The next time it sees #42, it skips it.</p>
  <div class="post-record">
-  <h3>What if someone posts the same words again?</h3>
+  <h3>Same words, new post</h3>
   <p>A new post gets a new ID, so it can trigger another alert even if the wording is identical. Filtering repeated text would need a separate rule.</p>
  </div>
 </div></section>
-<section class="band"><h2>What can the monitor read?</h2><div>
+<section class="band"><h2>What I tested</h2><div>
  <p>The monitor reads public Telegram channels. Private groups and direct messages are outside its scope.</p>
- <h3>How did I test it?</h3>
- <p>AI helped me build the monitor. Testing it was still my job. I checked real public channels. In this demo you can try a matching post, an unrelated post and a repeat without sending an alert.</p>
+ <h3>A match, a miss and a repeat</h3>
+ <p>I checked the monitor against real public channels. The demo uses fictional posts so you can test a match, an unrelated post and a repeat without sending any alerts.</p>
 </div></section>
 
  <section id="enquire" class="band">
   <h2>Hiring for research operations?</h2>
-  <div><p>I’m happy to talk through which parts I automated, where an alert can still repeat and what I check myself.</p>
+  <div><p>Tell me which public sources you check by hand and what makes a post worth interrupting you for.</p>
    <div class="inline"><a class="action" href="mailto:bhagya.rth1203@gmail.com?subject=Customer%20operations%20role">Email me <svg class="ne" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 17 17 3M3 3h14v14"/></svg></a>
    <a class="link" href="/#work">All projects <svg class="arrow" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 14h22m-9-9 9 9-9 9"/></svg></a></div>
    <a class="link" href="mailto:bhagya.rth1203@gmail.com">bhagya.rth1203@gmail.com</a>

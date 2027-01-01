@@ -13,14 +13,3 @@ main #rae h2,main #email h2 { font-size:clamp(30px,3.76vw,58px) }
 @media(max-width:360px) {
   main .voice .step { flex-wrap:nowrap }
 }
-
-/* The animated version uses the portfolio's postcard and replay controls. */
-@media screen {
-  .ticket.postcard { mask:none; background:var(--sea) }
-  .ticket.postcard img { display:none }
-  .ticket.postcard::after { inset:0; width:auto; background:none }
-  .ticket.postcard .art-replay:focus-visible { outline-offset:-4px; outline-color:#fff }
-}
-@media print {
-  .ticket canvas,.ticket .art-replay { display:none }
-}
