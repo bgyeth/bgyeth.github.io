@@ -11,6 +11,14 @@ body{width:100%;--sky:#0a1026;--mist:#ebebf8;--sand:#ffcead;--surf:#a3d9ff;}
 .harbour:has(canvas[hidden]){min-height:0}
 .harbour .bay:has(canvas[hidden]){padding-bottom:30px}
 .welcome{margin-block:auto;padding:0 0 4px}
+#scope>div:first-child{container-type:inline-size}
+#scope .fine{max-width:none}
+/* At narrow widths, let a line break take the place of the middle separator. */
+@container (width < 27em){
+ #scope .fine .divider{display:block;height:0;overflow:hidden}
+}
+#contact .fine{max-width:35ch;text-wrap:pretty}
+#contact .fine strong{white-space:nowrap}
 .welcome h1{font-weight:560;font-size:clamp(44px,min(4.72vw,8.3svh),78px);letter-spacing:-.05em;line-height:1.035;color:#fffcf6;font-stretch:96%}
 .welcome h1 span,.welcome h1 em{display:block}
 .welcome h1 em,.welcome h1 strong{font-style:normal;font-weight:inherit}
@@ -101,6 +109,12 @@ body{width:100%;--sky:#0a1026;--mist:#ebebf8;--sand:#ffcead;--surf:#a3d9ff;}
 [data-theme=day] .postcard .rerun{color:#fff}
 [data-theme=day] :focus-visible{outline-color:#153d71}
 @media(min-width:761px){
+ /* Let the paper colour reach below the copy, fading before the lighthouse. */
+ [data-theme=day] .welcome{position:relative}
+ [data-theme=day] .welcome:before{
+  content:"";position:absolute;inset:0 0 -21% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 40% 33% at 23% 67%,#faf9f681 12%,#faf9f667 62%,#faf9f600 100%)
+ }
  [data-theme=day] .bay:before{mask-image:linear-gradient(#000 calc(100% - max(21.5vw,32svh,226px)),transparent calc(100% - max(13.5vw,22svh,165px)))}
 }
 @media(max-width:760px){
